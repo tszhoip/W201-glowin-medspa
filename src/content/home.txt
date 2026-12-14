@@ -84,13 +84,13 @@ Your Voice Matters
 Michelle W
 
 ## TESTIMONIAL_2_QUOTE
-“Subtle, natural, and exactly what I asked for. I still look like me.”
+“Natural results, never overdone. I still look like myself, just fresher.”
 
 ## TESTIMONIAL_2_NAME
 Sarah M
 
 ## TESTIMONIAL_3_QUOTE
-“Calm, clean and so welcoming. I felt looked after from start to finish.”
+“From the first hello to the final check-in, I felt completely at ease.”
 
 ## TESTIMONIAL_3_NAME
 Daniel R

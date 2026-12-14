@@ -1,10 +1,12 @@
-# Focus point for each banner photo: the spot that must stay in view when the photo is cropped
-# (phones show only a narrow slice of a wide photo).
-# Format: file name, then how far ACROSS (0% = left edge, 100% = right edge),
-# then how far DOWN (0% = top, 100% = bottom). Put it a little in front of the face
-# so there is some space before the profile. Photos not listed here are centered.
+# The area of each banner photo that must stay in view (the face, plus a little space in front of it).
+# Wide screens (desktop) show the photo centered as usual whenever that already includes this area.
+# Narrow screens (phones, tablets) see only part of the photo: the crop then moves just enough to keep it.
+#
+# Format: file name, then the area's LEFT, TOP, RIGHT and BOTTOM edges as percentages of the photo
+# (0% = left/top edge of the photo, 100% = right/bottom edge). Photos not listed are simply centered.
 # Preview one banner locally with http://localhost:5173/?banner=1 (1 = first file, 2 = second, ...).
-
-banner-00-original.jpg  41%  38%
-banner-01.jpg           34%  45%
-banner-02-bright.jpg    47%  40%
+#
+# file                   left  top  right  bottom
+banner-00-original.jpg   24%   15%  58%    62%
+banner-01.jpg            18%   15%  50%    82%
+banner-02-bright.jpg     31%    10%  63%    72%

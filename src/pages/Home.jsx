@@ -17,21 +17,42 @@ const testimonials = collectGroup(c, 'TESTIMONIAL', ['QUOTE', 'NAME'])
 // Hero banner: one photo from assets/images/home/banners/ picked at random on each visit.
 // To add or remove a banner, just add or delete a .jpg in that folder.
 // Name a bright photo "...-bright.jpg" to give it a darker overlay so the white headline stays readable.
-// Each banner's focus point (kept in view when cropped, e.g. on phones) is set in banners/focus.txt.
+// Each banner's must-see area (the face; kept in view on narrow screens, desktop stays centered) is set in banners/focus.txt.
 const banners = Object.entries(import.meta.glob('../assets/images/home/banners/*.jpg', { eager: true, import: 'default' })).sort(
   ([a], [b]) => a.localeCompare(b),
 )
 // Local preview only: ?banner=2 always shows the 2nd banner
 const forced = import.meta.env.DEV && Number(new URLSearchParams(window.location.search).get('banner'))
-const [heroFile, heroBanner] = banners[forced ? forced - 1 : Math.floor(Math.random() * banners.length)] || banners[0]
-const bannerFocus = Object.fromEntries(
+// Random on each visit, but never the same photo twice in a row (the last one is remembered in this browser)
+function pickBanner() {
+  if (forced) return forced - 1
+  let last = -1
+  try {
+    last = Number(localStorage.getItem('glowin-last-banner') ?? -1)
+  } catch {
+    // storage blocked (private mode etc.): plain random
+  }
+  let i = Math.floor(Math.random() * banners.length)
+  if (banners.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (banners.length - 1))) % banners.length
+  try {
+    localStorage.setItem('glowin-last-banner', String(i))
+  } catch {
+    // ignore
+  }
+  return i
+}
+const [heroFile, heroBanner] = banners[pickBanner()] || banners[0]
+const bannerKeep = Object.fromEntries(
   bannerFocusRaw
     .split('\n')
     .map((line) => line.trim().split(/\s+/))
-    .filter(([name, x, y]) => name && !name.startsWith('#') && x && y)
-    .map(([name, x, y]) => [name, { x: parseFloat(x) / 100, y: parseFloat(y) / 100 }]),
+    .filter((cols) => cols[0] && !cols[0].startsWith('#') && cols.length >= 5)
+    .map(([name, ...edges]) => {
+      const [left, top, right, bottom] = edges.map((v) => parseFloat(v) / 100)
+      return [name, { left, top, right, bottom }]
+    }),
 )
-const heroFocus = bannerFocus[heroFile.split('/').pop()]
+const heroKeep = bannerKeep[heroFile.split('/').pop()]
 const heroIsBright = heroFile.endsWith('-bright.jpg')
 const g = parseContent(globalRaw)
 
@@ -50,7 +71,7 @@ export default function Home() {
       <section className="hero">
         <FocusImage
           src={heroBanner}
-          focus={heroFocus}
+          keep={heroKeep}
           alt={c.HERO_HEADLINE.replaceAll('*', '')}
           className="absolute inset-0 w-full h-full"
         />
