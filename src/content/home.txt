@@ -87,10 +87,10 @@ Michelle W
 “Subtle, natural, and exactly what I asked for. I still look like me.”
 
 ## TESTIMONIAL_2_NAME
-Shin K
+Sarah M
 
 ## TESTIMONIAL_3_QUOTE
 “Calm, clean and so welcoming. I felt looked after from start to finish.”
 
 ## TESTIMONIAL_3_NAME
-Peter L
+Daniel R
