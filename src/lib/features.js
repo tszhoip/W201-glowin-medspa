@@ -17,4 +17,4 @@ export const SHOW_CONSENT = false
 
 // Home page "Your Voice Matters" testimonials. Off until the clinic has real reviews (with permission to use the names).
 // The quotes stay in home.txt (TESTIMONIAL_n_*), ready for when this is switched back on.
-export const SHOW_TESTIMONIALS = false
+export const SHOW_TESTIMONIALS = true
