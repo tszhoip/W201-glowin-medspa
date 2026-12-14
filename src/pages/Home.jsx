@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { topTreatments } from '../lib/treatments'
 import Button from '../components/ui/Button'
 import HomeTreatments from '../components/HomeTreatments'
+import { SHOW_TESTIMONIALS } from '../lib/features'
 import FocusImage from '../components/FocusImage'
 import bannerFocusRaw from '../assets/images/home/banners/focus.txt?raw'
 import Section from '../components/ui/Section'
@@ -106,7 +107,8 @@ export default function Home() {
 
       <HomeTreatments copy={c} />
 
-      {/* Your Voice Matters */}
+      {/* Your Voice Matters (hidden while SHOW_TESTIMONIALS is off) */}
+      {SHOW_TESTIMONIALS && (
       <Section>
         <h2 className="type-kicker mb-10">{c.TESTIMONIALS_TITLE}</h2>
 
@@ -120,6 +122,7 @@ export default function Home() {
           ))}
         </div>
       </Section>
+      )}
 
       {/* Instagram Section - Hidden for now */}
 

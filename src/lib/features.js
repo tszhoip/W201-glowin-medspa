@@ -14,3 +14,7 @@ export const hasDetailPage = (slug) => SHOW_TREATMENT_LINKS || TREATMENT_PAGES_O
 // Forms: the "I agree to terms & conditions" checkbox. Off until the terms / privacy pages exist.
 // While false, the box is hidden and enquiries are sent without a consent line.
 export const SHOW_CONSENT = false
+
+// Home page "Your Voice Matters" testimonials. Off until the clinic has real reviews (with permission to use the names).
+// The quotes stay in home.txt (TESTIMONIAL_n_*), ready for when this is switched back on.
+export const SHOW_TESTIMONIALS = false
